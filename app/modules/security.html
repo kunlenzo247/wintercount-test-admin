@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security — Winter Count Dashboard Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#1D6B5A'}}}}</script>
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body>
+  <div id="layout-root"></div>
+
+  <div id="page-content-source" class="hidden">
+    <div class="card p-4 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="flex-1">
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Tribe</label>
+          <select class="form-input" aria-label="Select tribe">
+            <option selected>Crow Creek Sioux Tribe</option>
+            <option>Oglala Sioux Tribe</option>
+            <option>Cheyenne River Sioux Tribe</option>
+            <option>Standing Rock Sioux Tribe</option>
+            <option>Rosebud Sioux Tribe</option>
+          </select>
+        </div>
+        <div class="flex gap-2 sm:pt-6">
+          <button class="btn btn-secondary btn-sm" onclick="App.toast('Changes discarded','info')">Discard</button>
+          <button class="btn btn-primary btn-sm" onclick="App.toast('Security settings saved','success')">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div class="card p-5">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">ZIP Codes</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">57328</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">57350</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">57362</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">57371</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">57380</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">57381</span>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Counties</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Buffalo</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Hand</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Hyde</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Jerauld</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Lyman</span>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Cities</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Fort Thompson</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Gann Valley</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Miller</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800 dark:text-slate-300">Wessington Springs</span>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Conditions</h3>
+          <button class="btn btn-secondary btn-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add Rule
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 relative">
+            <button class="btn-ghost text-red-500 absolute top-2 right-2" aria-label="Delete rule">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Field</p>
+            <p class="font-mono text-sm font-medium mb-3">ZIP</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Operator</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">IN</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Value</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">57328, 57350, 57362</p>
+          </div>
+          <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 relative">
+            <button class="btn-ghost text-red-500 absolute top-2 right-2" aria-label="Delete rule">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Field</p>
+            <p class="font-mono text-sm font-medium mb-3">COUNTY_DESC</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Operator</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">EQUALS</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Value</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Buffalo</p>
+          </div>
+          <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 relative">
+            <button class="btn-ghost text-red-500 absolute top-2 right-2" aria-label="Delete rule">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Field</p>
+            <p class="font-mono text-sm font-medium mb-3">TRIBAL_LAND_SPECIFY</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Operator</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">CONTAINS</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Value</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Crow Creek Reservation</p>
+          </div>
+          <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 relative">
+            <button class="btn-ghost text-red-500 absolute top-2 right-2" aria-label="Delete rule">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Field</p>
+            <p class="font-mono text-sm font-medium mb-3">LAB.LAB_FACILITY</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Operator</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">NOT IN</p>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Value</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">External Lab, Reference Lab</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>initLayout('Security');</script>
+</body>
+</html>

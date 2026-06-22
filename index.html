@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Count Dashboard — Great Plains Tribal Health</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#1D6B5A',accent:'#C45C26'}}}}</script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="landing-page">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200 animate-fade-down">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-teal-700 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <span class="text-xl font-bold text-slate-900">Winter Count Dashboard</span>
+        </div>
+        <a href="https://www.greatplainstribalhealth.org/" target="_blank" rel="noopener" class="text-sm font-medium text-teal-700 hover:text-teal-800 transition-base">
+          Great Plains Tribal Health
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-gradient pt-32 pb-20 px-4 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-sm font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+            Great Plains Tribal Health
+          </div>
+          <p class="text-teal-700 font-semibold text-lg mb-2 italic">Hecel Oyate Kin Nipi Kte</p>
+          <p class="text-sm text-slate-500 mb-4">So That The People May Live</p>
+          <h1 class="text-4xl sm:text-5xl lg:text-5xl font-bold text-slate-900 leading-tight mb-6">
+            Improving Tribal Health Outcomes Across the <span class="text-teal-700">Great Plains</span>
+          </h1>
+          <p class="text-lg text-slate-600 mb-8 max-w-lg">
+            Through advocacy, public health education, direct care, and epidemiological support — providing tribal nations and citizens the tools they need to improve the lives of the people.
+          </p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="relative animate-fade-up animate-delay-2" id="login">
+          <div class="absolute -inset-4 bg-gradient-to-br from-teal-200/40 to-amber-100/40 rounded-3xl blur-2xl animate-float-slow"></div>
+          <div class="glass-card rounded-2xl p-8 shadow-2xl relative">
+            <div class="text-center mb-8">
+              <h2 class="text-2xl font-bold text-slate-900">Sign In</h2>
+              <p class="text-slate-500 mt-1 text-sm">Access the Winter Count Dashboard with your organization account</p>
+            </div>
+            <button type="button" onclick="handleMicrosoftLogin()" class="ms-login-btn w-full" aria-label="Sign in with Microsoft">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 21 21" aria-hidden="true">
+                <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+              </svg>
+              <span>Sign in with Microsoft</span>
+            </button>
+            <p class="text-center text-xs text-slate-400 mt-6 leading-relaxed">
+              Use your Great Plains Tribal Health Microsoft 365 credentials. Contact IT if you need access.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">Health Topics &amp; Programs</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">Supporting tribal nations with tools for advocacy, education, direct care, and epidemiological data management.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card p-6 hover:shadow-md transition-base animate-on-scroll">
+          <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Heart Disease &amp; Diabetes</h3>
+          <p class="text-sm text-slate-600">Track and address the leading causes of death among AI/AN people in the Great Plains Area through data-driven prevention.</p>
+        </div>
+        <div class="card p-6 hover:shadow-md transition-base animate-on-scroll animate-delay-1">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Suicide Prevention</h3>
+          <p class="text-sm text-slate-600">988 Tribal Response Program support and Native Connections resources for mental health crisis intervention.</p>
+        </div>
+        <div class="card p-6 hover:shadow-md transition-base animate-on-scroll animate-delay-2">
+          <div class="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Women's &amp; Maternal Health</h3>
+          <p class="text-sm text-slate-600">Healthy Start, MIECHV, and Honor Every Woman programs for maternal, infant, and early childhood care.</p>
+        </div>
+        <div class="card p-6 hover:shadow-md transition-base animate-on-scroll">
+          <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Epidemiology Center</h3>
+          <p class="text-sm text-slate-600">Real-time analytics and health surveillance for tribal communities across the Great Plains region.</p>
+        </div>
+        <div class="card p-6 hover:shadow-md transition-base animate-on-scroll animate-delay-1">
+          <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Laboratory &amp; HL7</h3>
+          <p class="text-sm text-slate-600">LOINC mapping, condition types, and interface settings for integrated lab data management.</p>
+        </div>
+        <div class="card p-6 hover:shadow-md transition-base animate-on-scroll animate-delay-2">
+          <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Registry &amp; Deduplication</h3>
+          <p class="text-sm text-slate-600">Person and case deduplication tools with tribe-based access rules for secure health registry management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="py-16 px-4 bg-teal-900 text-white">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-center text-teal-200 text-sm font-medium uppercase tracking-wider mb-10 animate-on-scroll">Tribal Health Snapshot — Great Plains Area</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="animate-on-scroll">
+          <p class="text-4xl font-bold text-amber-300 counter" data-target="18">0</p>
+          <p class="text-teal-200 mt-2 text-sm">Tribes &amp; Communities Served</p>
+        </div>
+        <div class="animate-on-scroll animate-delay-1">
+          <p class="text-4xl font-bold text-red-300"><span class="counter" data-target="248" data-decimal="1">0</span></p>
+          <p class="text-teal-200 mt-2 text-sm">Heart Disease Deaths per 100K AI/AN</p>
+        </div>
+        <div class="animate-on-scroll animate-delay-2">
+          <p class="text-4xl font-bold text-purple-300"><span class="counter" data-target="10" data-decimal="1">0</span></p>
+          <p class="text-teal-200 mt-2 text-sm">Infant Deaths per 1K Live Births</p>
+        </div>
+        <div class="animate-on-scroll animate-delay-3">
+          <p class="text-4xl font-bold text-amber-300"><span class="counter" data-target="5" data-decimal="1">0</span></p>
+          <p class="text-teal-200 mt-2 text-sm">Opioid Deaths per 100K AI/AN</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 px-4">
+    <div class="max-w-3xl mx-auto text-center animate-on-scroll">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">You Are Not Alone</h2>
+      <p class="text-slate-600 mb-6">The 988 Suicide &amp; Crisis Lifeline offers one-on-one support for mental health, suicide, and substance use-related problems — 24/7.</p>
+      <a href="tel:988" class="inline-flex items-center gap-2 text-3xl font-bold text-teal-700 hover:text-teal-800 transition-base">988</a>
+      <p class="text-sm text-slate-500 mt-4">
+        <a href="https://www.greatplainstribalhealth.org/" target="_blank" rel="noopener" class="text-teal-700 hover:underline">Learn more at Great Plains Tribal Health</a>
+      </p>
+    </div>
+  </section>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.querySelector('.counter')) animateCounters(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    function animateCounters(section) {
+      section.querySelectorAll('.counter').forEach(el => {
+        if (el.dataset.animated) return;
+        el.dataset.animated = 'true';
+        const target = parseFloat(el.dataset.target);
+        const decimal = parseInt(el.dataset.decimal || '0');
+        const duration = 1500;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = eased * target;
+          el.textContent = decimal ? val.toFixed(decimal) : Math.round(val);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+  </script>
+</body>
+</html>

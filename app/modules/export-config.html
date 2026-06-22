@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export Configuration — Winter Count Dashboard Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#1D6B5A'}}}}</script>
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body>
+  <div id="layout-root"></div>
+
+  <div id="page-content-source" class="hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Export Configuration</h2>
+        <p class="text-sm text-slate-500 mt-1">Select categories and items to export for deployment</p>
+      </div>
+      <button class="btn btn-primary" onclick="App.toast('Export started — preparing archive...','info')">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        Export Selected
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold text-slate-900 dark:text-white">CODE</h3>
+          <span class="badge badge-neutral">0 / 248</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+          <div class="bg-blue-600 h-1.5 rounded-full" style="width: 0%"></div>
+        </div>
+        <select class="form-input text-slate-400" multiple size="4" aria-label="Select code items">
+          <option disabled selected>Select code tables...</option>
+          <option>AUTHGROUPS</option>
+          <option>CASE_TYPE</option>
+          <option>CURRENT_GENDER</option>
+          <option>DISEASE_STATUS</option>
+        </select>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold text-slate-900 dark:text-white">MODEL</h3>
+          <span class="badge badge-neutral">0 / 12</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+          <div class="bg-blue-600 h-1.5 rounded-full" style="width: 0%"></div>
+        </div>
+        <select class="form-input text-slate-400" multiple size="4" aria-label="Select model items">
+          <option disabled selected>Select data models...</option>
+          <option>EDSS</option>
+          <option>EDSS - Measles Model</option>
+          <option>EDSS - Hepatitis Model</option>
+          <option>EDSS - HIV Model</option>
+        </select>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold text-slate-900 dark:text-white">DATA</h3>
+          <span class="badge badge-neutral">0 / 45</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+          <div class="bg-blue-600 h-1.5 rounded-full" style="width: 0%"></div>
+        </div>
+        <select class="form-input text-slate-400" multiple size="4" aria-label="Select data items">
+          <option disabled selected>Select data sets...</option>
+          <option>Case Records</option>
+          <option>Person Records</option>
+          <option>Lab Results</option>
+          <option>Immunization History</option>
+        </select>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold text-slate-900 dark:text-white">META</h3>
+          <span class="badge badge-neutral">0 / 8</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+          <div class="bg-blue-600 h-1.5 rounded-full" style="width: 0%"></div>
+        </div>
+        <select class="form-input text-slate-400" multiple size="4" aria-label="Select meta items">
+          <option disabled selected>Select metadata...</option>
+          <option>Schema Definitions</option>
+          <option>Field Mappings</option>
+          <option>Validation Rules</option>
+          <option>Lookup Tables</option>
+        </select>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold text-slate-900 dark:text-white">SECURITY</h3>
+          <span class="badge badge-neutral">0 / 15</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+          <div class="bg-blue-600 h-1.5 rounded-full" style="width: 0%"></div>
+        </div>
+        <select class="form-input text-slate-400" multiple size="4" aria-label="Select security items">
+          <option disabled selected>Select security configs...</option>
+          <option>Tribe Boundaries</option>
+          <option>Access Rules</option>
+          <option>Role Permissions</option>
+          <option>Data Masking</option>
+        </select>
+      </div>
+
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold text-slate-900 dark:text-white">ADAPTIVE_CARD</h3>
+          <span class="badge badge-neutral">0 / 6</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+          <div class="bg-blue-600 h-1.5 rounded-full" style="width: 0%"></div>
+        </div>
+        <select class="form-input text-slate-400" multiple size="4" aria-label="Select adaptive card items">
+          <option disabled selected>Select adaptive cards...</option>
+          <option>Case Summary Card</option>
+          <option>Lab Results Card</option>
+          <option>Contact Tracing Card</option>
+          <option>Immunization Card</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>initLayout('Export Configuration');</script>
+</body>
+</html>

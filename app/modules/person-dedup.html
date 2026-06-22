@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Person Deduplication — Winter Count Dashboard Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#1D6B5A'}}}}</script>
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body>
+  <div id="layout-root"></div>
+
+  <div id="page-content-source" class="hidden">
+    <div class="card p-4 mb-6">
+      <div class="relative">
+        <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="search" placeholder="Search by name, birth date, or gender..." class="form-input pl-9" aria-label="Search duplicate records">
+      </div>
+    </div>
+
+    <div class="data-table-card">
+      <div class="data-table-header">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <div>
+            <h2>Duplicate Records</h2>
+            <p>1,204 records found</p>
+          </div>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>First Name</th>
+              <th>Middle Name</th>
+              <th>Last Name</th>
+              <th>Birth Date</th>
+              <th>Gender</th>
+              <th>Create Date</th>
+              <th>Last Updated</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-medium">Harold</td>
+              <td>James</td>
+              <td>Sacred_TEST</td>
+              <td class="text-slate-500">03/14/1958</td>
+              <td><span class="badge badge-gender-male">Male</span></td>
+              <td class="text-slate-500">01/08/2024</td>
+              <td class="text-slate-500">06/12/2026</td>
+              <td>
+                <button class="btn-ghost text-blue-600 hover:text-blue-700" data-tooltip="Merge records" aria-label="Merge records">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-medium">Karen</td>
+              <td>Ann</td>
+              <td>Snake_TEST</td>
+              <td class="text-slate-500">07/22/1963</td>
+              <td><span class="badge badge-gender-female">Female</span></td>
+              <td class="text-slate-500">02/15/2024</td>
+              <td class="text-slate-500">06/10/2026</td>
+              <td>
+                <button class="btn-ghost text-blue-600 hover:text-blue-700" data-tooltip="Merge records" aria-label="Merge records">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-medium">Marcus</td>
+              <td>Lee</td>
+              <td>River_TEST</td>
+              <td class="text-slate-500">11/05/1971</td>
+              <td><span class="badge badge-gender-male">Male</span></td>
+              <td class="text-slate-500">03/21/2024</td>
+              <td class="text-slate-500">05/28/2026</td>
+              <td>
+                <button class="btn-ghost text-blue-600 hover:text-blue-700" data-tooltip="Merge records" aria-label="Merge records">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-medium">Diana</td>
+              <td>Marie</td>
+              <td>Storm_TEST</td>
+              <td class="text-slate-500">09/18/1968</td>
+              <td><span class="badge badge-gender-female">Female</span></td>
+              <td class="text-slate-500">04/02/2024</td>
+              <td class="text-slate-500">06/05/2026</td>
+              <td>
+                <button class="btn-ghost text-blue-600 hover:text-blue-700" data-tooltip="Merge records" aria-label="Merge records">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-medium">Robert</td>
+              <td>Alan</td>
+              <td>Frost_TEST</td>
+              <td class="text-slate-500">12/30/1955</td>
+              <td><span class="badge badge-gender-male">Male</span></td>
+              <td class="text-slate-500">05/17/2024</td>
+              <td class="text-slate-500">06/01/2026</td>
+              <td>
+                <button class="btn-ghost text-blue-600 hover:text-blue-700" data-tooltip="Merge records" aria-label="Merge records">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-medium">Linda</td>
+              <td>Sue</td>
+              <td>Moon_TEST</td>
+              <td class="text-slate-500">04/09/1974</td>
+              <td><span class="badge badge-gender-female">Female</span></td>
+              <td class="text-slate-500">06/30/2024</td>
+              <td class="text-slate-500">05/19/2026</td>
+              <td>
+                <button class="btn-ghost text-blue-600 hover:text-blue-700" data-tooltip="Merge records" aria-label="Merge records">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-medium">James</td>
+              <td>Patrick</td>
+              <td>Wolf_TEST</td>
+              <td class="text-slate-500">08/27/1960</td>
+              <td><span class="badge badge-gender-male">Male</span></td>
+              <td class="text-slate-500">08/11/2024</td>
+              <td class="text-slate-500">06/18/2026</td>
+              <td>
+                <button class="btn-ghost text-blue-600 hover:text-blue-700" data-tooltip="Merge records" aria-label="Merge records">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="data-table-footer">
+        <span>Showing 1-7 of 1,204 records</span>
+        <div class="flex items-center gap-1">
+          <button class="pagination-btn" disabled>Previous</button>
+          <button class="pagination-btn active">1</button>
+          <button class="pagination-btn">2</button>
+          <button class="pagination-btn">3</button>
+          <button class="pagination-btn">4</button>
+          <button class="pagination-btn">5</button>
+          <span class="px-1 text-slate-400">...</span>
+          <button class="pagination-btn">172</button>
+          <button class="pagination-btn">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>initLayout('Person Deduplication');</script>
+</body>
+</html>
